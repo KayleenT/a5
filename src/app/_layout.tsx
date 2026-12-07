@@ -21,8 +21,12 @@ export default function RootLayout() {
   return (
     <Tabs screenOptions={{
         headerShown: false,
-        tabBarStyle: { backgroundColor: "#F8FFD5" },
-        tabBarActiveTintColor: "#4A5D23",
+        tabBarStyle: { 
+          backgroundColor: "#F8FFD5",
+          height: 120,
+          paddingTop: 10
+        },
+        tabBarActiveTintColor: "#000000",
         tabBarInactiveTintColor: "#A0A890",
   
     }} >

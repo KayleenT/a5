@@ -13,6 +13,17 @@ export const styles = StyleSheet.create(
             fontSize: 50
         },
 
+        headerText:{
+            fontFamily: "AlteHaasBold",
+            color: colors.accent,
+            fontSize: 25
+        },
+
+        smallText:{
+            fontFamily: "Helvetica Neue",
+            fontSize: 16
+        },
+
         body: {
             flex: 1,
             paddingTop: "20%",
@@ -35,7 +46,57 @@ export const styles = StyleSheet.create(
             height: 1, 
             backgroundColor: colors.accent,
             width: "100%",
-            marginVertical: 12,
+            marginTop: 15,
+            marginBottom: 20,
+        },
+
+        outfitFrame: {
+            flexDirection: "column",
+            padding: 20,
+            backgroundColor: colors.mainYellow,
+            gap: 16
+        },
+
+        actionButton: {
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 8,
+            backgroundColor: colors.accent,
+            color: colors.mainYellow,
+            paddingHorizontal: 35,
+            paddingVertical: 10,
+            borderRadius: 100
+        },
+
+        pressed: {
+            opacity: 0.7,
+
+        },
+
+        buttonText: {
+            color: colors.mainYellow,
+            fontFamily: "AlteHaasBold",
+            fontSize: 20
+
+        },
+
+        statsRowFrame: {
+            flexDirection: "row",
+            padding: 20,
+            gap: 32,
+        },
+
+        singleStatFrame: {
+            gap: 8,
+            maxWidth: 100
+        },
+
+        focusText: {
+            fontFamily: "AlteHaasBold",
+            fontSize: 40,
         }
+
+
+        
     }
 );
