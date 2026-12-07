@@ -95,6 +95,13 @@ export const styles = StyleSheet.create(
         focusText: {
             fontFamily: "AlteHaasBold",
             fontSize: 40,
+        },
+
+        addPill: {
+        backgroundColor: colors.accent,
+        borderRadius: 100,
+        paddingHorizontal: 16,
+        paddingVertical: 2,
         }
 
 

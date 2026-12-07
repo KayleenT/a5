@@ -4,6 +4,9 @@ import { Ionicons } from "@expo/vector-icons";
 import { useFonts } from "expo-font";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
+import { styles } from "../styles/styles"
+import { colors } from "../styles/colors"
+
 import { Modal, View, Text, Pressable } from "react-native";
 
 
@@ -31,13 +34,14 @@ export default function RootLayout() {
           paddingTop: 10
         },
         tabBarActiveTintColor: "#000000",
-        tabBarInactiveTintColor: "#A0A890",
+
   
     }} >
     <Tabs.Screen
       name="index"
       options={{
         title: "home",
+        tabBarIconStyle: { height: 38 },
         tabBarIcon: ({ color }) => (
           <Ionicons name="home" color={color as string} size={20} />
         ),
@@ -48,9 +52,17 @@ export default function RootLayout() {
       name="add"
       options={{
         title:"add",
-        tabBarIcon: ({ color }) => (
-          <Ionicons name="add" color={color as string} size={30} />
-        ),
+        tabBarIconStyle: { width: 64, height: 39 },
+        tabBarIcon: ({ focused }) => (
+        <View
+          style={[
+            styles.addPill,
+            { backgroundColor: focused ? colors.accent : "#A0A890" },
+          ]}
+        >
+          <Ionicons name="add" color={colors.mainYellow} size={26} />
+        </View>
+      ),
       }}
       />
 
@@ -58,6 +70,7 @@ export default function RootLayout() {
       name="closet"
       options={{
         title:"closet",
+        tabBarIconStyle: { height: 38 },
         tabBarIcon: ({ color }) => (
           <Ionicons name="shirt" color={color as string} size={20} />
         ),
@@ -68,6 +81,7 @@ export default function RootLayout() {
       name="looks"
       options={{
         title:"looks",
+        tabBarIconStyle: { height: 38 },
         tabBarIcon: ({ color }) => (
           <Ionicons name="grid" color={color as string} size={20} />
         ),
