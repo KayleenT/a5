@@ -13,7 +13,8 @@ Note: the README template uses the word "app" to mean the "website" OR "mobile a
 
 2. How can we run your app? Let us know any packages that need to be installed, what folder to start in, and either what file to open or what command(s) to run.
 
-
+npx expo start
+i
 
 3. How long, in hours, did it take you to complete this assignment?
 

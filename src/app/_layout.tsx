@@ -1,18 +1,51 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import { Stack } from "expo-router";
+import { Tabs } from "expo-router";
+import { Ionicons } from "@expo/vector-icons";
+import { useFonts } from "expo-font";
+import * as SplashScreen from "expo-splash-screen";
+import { useEffect } from "react";
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
 
-SplashScreen.preventAutoHideAsync();
+export default function RootLayout() {
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+  const [loaded] = useFonts({
+    AlteHaasBold: require("../../assets/fonts/AlteHaasGroteskBold.ttf"),
+  });
+
+  useEffect(() => {
+    if (loaded) SplashScreen.hideAsync();
+  }, [loaded]);
+
+  if (!loaded) return null;
+
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <Tabs screenOptions={{
+        headerShown: false,
+        tabBarStyle: { backgroundColor: "#F8FFD5" },
+        tabBarActiveTintColor: "#4A5D23",
+        tabBarInactiveTintColor: "#A0A890",
+  
+    }} >
+    <Tabs.Screen
+      name="index"
+      options={{
+        title: "home",
+        tabBarIcon: ({ color }) => (
+          <Ionicons name="home" color={color as string} size={20} />
+        ),
+      }}
+      />
+
+      <Tabs.Screen
+      name="closet"
+      options={{
+        title:"closet",
+        tabBarIcon: ({ color }) => (
+          <Ionicons name="shirt" color={color as string} size={20} />
+        ),
+      }}
+      />
+    </Tabs>
   );
 }
+
