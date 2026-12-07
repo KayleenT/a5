@@ -4,7 +4,11 @@ import { Ionicons } from "@expo/vector-icons";
 import { useFonts } from "expo-font";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
+import { Modal, View, Text, Pressable } from "react-native";
 
+
+
+SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
 
@@ -41,6 +45,16 @@ export default function RootLayout() {
       />
 
       <Tabs.Screen
+      name="add"
+      options={{
+        title:"add",
+        tabBarIcon: ({ color }) => (
+          <Ionicons name="add" color={color as string} size={30} />
+        ),
+      }}
+      />
+
+      <Tabs.Screen
       name="closet"
       options={{
         title:"closet",
@@ -49,7 +63,19 @@ export default function RootLayout() {
         ),
       }}
       />
+
+      <Tabs.Screen
+      name="looks"
+      options={{
+        title:"looks",
+        tabBarIcon: ({ color }) => (
+          <Ionicons name="grid" color={color as string} size={20} />
+        ),
+      }}
+      />
     </Tabs>
+
+
   );
 }
 

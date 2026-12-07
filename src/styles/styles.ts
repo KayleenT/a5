@@ -65,7 +65,8 @@ export const styles = StyleSheet.create(
             color: colors.mainYellow,
             paddingHorizontal: 35,
             paddingVertical: 10,
-            borderRadius: 100
+            borderRadius: 100,
+            justifyContent: "center",
         },
 
         pressed: {
