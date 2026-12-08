@@ -1,24 +1,64 @@
-import { Text, View, Pressable, Image } from "react-native";
+import { useCallback, useState } from "react";
+import { Image, Text, View } from "react-native";
+import { useFocusEffect, useRouter } from "expo-router";
 import { styles } from "../styles/styles";
-import { useState, useEffect } from "react";
-import { loadOutfits, Outfit} from "../storage/outfitStorage";
-import {colors} from "../styles/colors";
-import { Ionicons } from "@expo/vector-icons";
-import { useRouter } from "expo-router";
-import Button from "../components/Button"
+import { loadOutfits, Outfit } from "../storage/outfitStorage";
+import { loadPieces, ClothingItem } from "../storage/pieceStorage";
+import Button from "../components/Button";
+import OutfitCard from "../components/OutfitCard";
 
-
-
-  export default function Index() {
-  const [outfits, setOutfits] = useState<Outfit[]>([]);
+export default function Index() {
   const router = useRouter();
-  
+  const [outfits, setOutfits] = useState<Outfit[]>([]);
+  const [pieces, setPieces] = useState<ClothingItem[]>([]);
 
-  useEffect(() => {
-    loadOutfits().then(setOutfits);
-  }, []);
+  useFocusEffect(
+    useCallback(() => {
+      loadOutfits().then(setOutfits);
+      loadPieces().then(setPieces);
+    }, [])
+  );
 
-  const nextOutfit = outfits[0];
+  const today = new Date().toLocaleDateString("en-CA");
+  const nextOutfit = outfits
+    .filter((o) => o.date >= today)
+    .sort((a, b) => a.date.localeCompare(b.date))[0];
+
+  const thisMonth = today.slice(0, 7); // e.g. "2026-12"
+
+  const boughtThisMonth = pieces.filter((p) => p.addedOn.startsWith(thisMonth)).length;
+
+  // each piece counts once, even if it was in several past outfits this month
+  const wornThisMonth = new Set(
+    outfits
+      .filter((o) => o.date.startsWith(thisMonth) && o.date < today)
+      .flatMap((o) => o.itemIds)
+  ).size;
+
+  function daysSince(isoDate: string) {
+    const ms =
+      new Date(today + "T00:00:00").getTime() -
+      new Date(isoDate.slice(0, 10) + "T00:00:00").getTime();
+    return Math.floor(ms / 86400000);
+  }
+
+  // last time each piece was in an outfit dated before today
+  const lastWornById: Record<string, string> = {};
+  outfits
+    .filter((o) => o.date < today)
+    .forEach((o) =>
+      o.itemIds.forEach((id) => {
+        if (!lastWornById[id] || o.date > lastWornById[id]) lastWornById[id] = o.date;
+      })
+    );
+
+  const rediscover = pieces
+    .map((p) => {
+      const worn = lastWornById[p.id];
+      return { piece: p, worn: !!worn, days: daysSince(worn ?? p.addedOn) };
+    })
+    .filter((r) => r.days >= 14) // only nudge after 2 weeks
+    .sort((a, b) => b.days - a.days)[0];
 
   return (
     <View style={styles.body}>
@@ -30,18 +70,35 @@ import Button from "../components/Button"
       <View style={styles.divider}/>
 
 
-      {nextOutfit? (
-
-        <View>
-          <Text> NEXT UP </Text>
-          <Text>{nextOutfit.name}</Text>
-          <Text>{nextOutfit.date}</Text>
+      {nextOutfit ? (
+        <View style={{ marginBottom: 20 }}>
+          <Text style={styles.smallText}>NEXT UP</Text>
+          <OutfitCard outfit={nextOutfit} pieces={pieces} />
         </View>
       ) : (
         <View style={styles.outfitFrame}>
           <Text style={styles.headerText}>no upcoming outfits planned</Text>
-          <Button label="plan an outfit" onPress={() => router.push("/closet")} />
+          <Button label="plan an outfit" onPress={() => router.push("/plan")} />
         </View>
+      )}
+
+      {rediscover && (
+        <>
+          {/* OutfitCard already draws its own bottom line */}
+          {!nextOutfit && <View style={styles.divider} />}
+          <Text style={styles.smallText}>REDISCOVER</Text>
+          <View style={styles.rediscoverRow}>
+            <Image source={{ uri: rediscover.piece.photoUri }} style={styles.rediscoverPhoto} />
+            <View style={{ flex: 1 }}>
+              <Text style={styles.rediscoverTitle}>your {rediscover.piece.name} misses you</Text>
+              <Text style={styles.rediscoverSub}>
+                {rediscover.worn
+                  ? `last worn ${rediscover.days} days ago`
+                  : `added ${rediscover.days} days ago, never worn`}
+              </Text>
+            </View>
+          </View>
+        </>
       )}
 
 
@@ -51,22 +108,22 @@ import Button from "../components/Button"
       <View style={styles.statsRowFrame}>
 
         <View style={styles.singleStatFrame}>
-          <Text style={styles.focusText}>0</Text>
+          <Text style={styles.focusText}>{pieces.length}</Text>
           <Text style={styles.smallText}>PIECES</Text>
         </View>
 
         <View style={styles.singleStatFrame}>
-          <Text style={styles.focusText}>0</Text>
+          <Text style={styles.focusText}>{wornThisMonth}</Text>
           <Text style={styles.smallText}>WORN THIS MONTH</Text>
         </View>
 
         <View style={styles.singleStatFrame}>
-          <Text style={styles.focusText}>0</Text>
+          <Text style={styles.focusText}>{boughtThisMonth}</Text>
           <Text style={styles.smallText}>BOUGHT THIS MONTH</Text>
         </View>
 
       </View>
-      
+
     </View>
 
   );

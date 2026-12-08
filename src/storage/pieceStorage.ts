@@ -10,7 +10,9 @@ export type ClothingItem = {
     lastWorn: string;
     timesUsed: number;
     tags: string[];
-    favorite: boolean[];
+    favorite: boolean;
+    cost?: number;
+    addedOn: string;
 };
 
 const KEY = "pieces";
