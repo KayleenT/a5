@@ -372,5 +372,85 @@ export const styles = StyleSheet.create(
         marginTop: 6,
         },
 
+        // piece close-up page
+        pieceTopBar: {
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "center",
+        zIndex: 10,
+        },
+        pieceNumber: {
+        fontSize: 14,
+        fontWeight: "600",
+        letterSpacing: 1.5,
+        },
+        pieceMenu: {
+        position: "absolute",
+        top: 36,
+        right: 0,
+        backgroundColor: "#FDFFEC",
+        borderWidth: 1,
+        borderColor: colors.accent,
+        shadowColor: "#000",
+        shadowOpacity: 0.2,
+        shadowRadius: 4,
+        shadowOffset: { width: 0, height: 3 },
+        elevation: 4,
+        },
+        pieceMenuItem: {
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 8,
+        paddingVertical: 12,
+        paddingHorizontal: 16,
+        },
+        pieceMenuDelete: {
+        fontSize: 15,
+        color: "#C0392B",
+        },
+        piecePhotoBox: {
+        backgroundColor: "#FFFFFF",
+        borderWidth: 1,
+        borderColor: colors.accent,
+        alignItems: "center",
+        paddingVertical: 10,
+        shadowColor: "#000",
+        shadowOpacity: 0.2,
+        shadowRadius: 4,
+        shadowOffset: { width: 0, height: 3 },
+        },
+        piecePhoto: {
+        width: 140,
+        height: 140,
+        borderWidth: 1,
+        borderColor: colors.accent,
+        },
+        pieceName: {
+        fontFamily: "AlteHaasBold",
+        fontSize: 36,
+        marginTop: 24,
+        },
+        pieceTags: {
+        fontSize: 13,
+        marginTop: 6,
+        },
+        pieceStatsRow: {
+        flexDirection: "row",
+        justifyContent: "space-between",
+        },
+        pieceStat: {
+        flex: 1,
+        gap: 8,
+        },
+        pieceStatNumber: {
+        fontFamily: "AlteHaasBold",
+        fontSize: 32,
+        },
+        pieceStatLabel: {
+        fontSize: 13,
+        fontWeight: "500",
+        letterSpacing: 0.8,
+        },
+
     }
 );

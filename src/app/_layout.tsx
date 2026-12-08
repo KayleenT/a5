@@ -106,7 +106,7 @@ export default function RootLayout() {
           options={{ tabBarButton: () => null, tabBarItemStyle: { display: "none" } }}
         />
         <Tabs.Screen
-          name="piece"
+          name="piece/[id]"
           options={{ tabBarButton: () => null, tabBarItemStyle: { display: "none" } }}
         />
       </Tabs>
