@@ -93,6 +93,7 @@ Clothing item cards (used in both the closet view of all saved clothes as well a
 
 ### Part 4: Design & accessibility
 12. In about a paragraph, describe the design or accessibility principle that your app demonstrates, making sure to justify both **WHY that principle mattered** to prioritize for your app specifically, and HOW that principle is demonstrated in your app's functionality.
+
 Principle 1: User experience (UX) design
     - Why: People use a closet app on their phone, often while getting dressed or planning their day. It needs to be quick, easy to use with one hand, and hard to mess up. So we followed Apple's Human Interface Guidelines for mobile design.
 
@@ -102,4 +103,8 @@ Principle 1: User experience (UX) design
       - Confirming before deleting: Deleting a piece or outfit asks you to confirm first, so you can't lose data by accident.
       - Clear feedback: Buttons fade when pressed, selected filters turn black, selected pieces get a check mark, and an error message appears if a required field is missing.
       - Helpful home page: The home page shows your next outfit and a piece you haven't worn in a while, so the important information is right there.
+
+Principle 2: Accessibility
+      - High color contrast: Our black and pale yellow color scheme has a contrast ratio of about 20:1, well above WCAG's AAA standard of 7:1. Error messages and placeholder
+      text also meet AAA, and delete buttons meet AA. This makes the app easier to read for users with low vision or in bright sunlight.
 
