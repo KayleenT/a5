@@ -100,9 +100,8 @@ export default function Index() {
         </>
       )}
 
-
-      <View style={styles.divider}/>
-
+      {/* skip when the outfit card is directly above; it already draws a line */}
+      {(rediscover || !nextOutfit) && <View style={styles.divider}/>}
 
       <View style={styles.statsRowFrame}>
 
