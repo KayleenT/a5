@@ -63,7 +63,7 @@ export default function Index() {
     <View style={styles.body}>
 
       <View style={styles.mainPageHeader}>
-        <Text style={styles.brandText}>hotspot</Text>
+        <Text style={styles.brandText} accessibilityRole="header">hotspot</Text>
       </View>
 
       <View style={styles.divider}/>
@@ -71,7 +71,7 @@ export default function Index() {
 
       {nextOutfit ? (
         <View style={{ marginBottom: 20 }}>
-          <Text style={styles.smallText}>NEXT UP</Text>
+          <Text style={styles.smallText} accessibilityRole="header">NEXT UP</Text>
           <OutfitCard outfit={nextOutfit} pieces={pieces} onChange={reload} />
         </View>
       ) : (
@@ -85,8 +85,17 @@ export default function Index() {
         <>
           {/* OutfitCard already draws its own bottom line */}
           {!nextOutfit && <View style={styles.divider} />}
-          <Text style={styles.smallText}>REDISCOVER</Text>
-          <View style={styles.rediscoverRow}>
+          <Text style={styles.smallText} accessibilityRole="header">REDISCOVER</Text>
+          {/* read the photo + both lines as one sentence */}
+          <View
+            style={styles.rediscoverRow}
+            accessible
+            accessibilityLabel={`your ${rediscover.piece.name} misses you. ${
+              rediscover.worn
+                ? `last worn ${rediscover.days} days ago`
+                : `added ${rediscover.days} days ago, never worn`
+            }`}
+          >
             <Image source={{ uri: rediscover.piece.photoUri }} style={styles.rediscoverPhoto} />
             <View style={{ flex: 1 }}>
               <Text style={styles.rediscoverTitle}>your {rediscover.piece.name} misses you</Text>
@@ -105,17 +114,17 @@ export default function Index() {
 
       <View style={styles.statsRowFrame}>
 
-        <View style={styles.singleStatFrame}>
+        <View style={styles.singleStatFrame} accessible accessibilityLabel={`${pieces.length} pieces`}>
           <Text style={styles.focusText}>{pieces.length}</Text>
           <Text style={styles.smallText}>PIECES</Text>
         </View>
 
-        <View style={styles.singleStatFrame}>
+        <View style={styles.singleStatFrame} accessible accessibilityLabel={`${wornThisMonth} worn this month`}>
           <Text style={styles.focusText}>{wornThisMonth}</Text>
           <Text style={styles.smallText}>WORN THIS MONTH</Text>
         </View>
 
-        <View style={styles.singleStatFrame}>
+        <View style={styles.singleStatFrame} accessible accessibilityLabel={`${boughtThisMonth} bought this month`}>
           <Text style={styles.focusText}>{boughtThisMonth}</Text>
           <Text style={styles.smallText}>BOUGHT THIS MONTH</Text>
         </View>

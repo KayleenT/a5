@@ -70,19 +70,31 @@ export default function OutfitCard({ outfit, pieces, onChange }: Props) {
     <View style={[styles.outfitCard, menuOpen && { zIndex: 10 }]}>
       <View style={[styles.outfitCardHeader, { zIndex: 10 }]}>
         <View style={styles.outfitNameRow}>
-          <Text style={styles.headerText}>{outfit.name}</Text>
+          <Text style={styles.headerText} accessibilityRole="header">{outfit.name}</Text>
           {showActions && (
             <Pressable
               onPress={() => setMenuOpen((o) => !o)}
               hitSlop={10}
+              accessibilityRole="button"
               accessibilityLabel="Outfit options"
+              accessibilityState={{ expanded: menuOpen }}
             >
               <Ionicons name="ellipsis-horizontal" size={22} />
             </Pressable>
           )}
         </View>
         <View style={{ alignItems: "flex-end" }}>
-          <Text style={styles.smallText}>{formatDate(outfit.date)}</Text>
+          {/* "TUE 12.08" is read oddly, so give screen readers the full date */}
+          <Text
+            style={styles.smallText}
+            accessibilityLabel={new Date(outfit.date + "T00:00:00").toLocaleDateString("en-US", {
+              weekday: "long",
+              month: "long",
+              day: "numeric",
+            })}
+          >
+            {formatDate(outfit.date)}
+          </Text>
           {outfit.time && <Text style={styles.outfitTime}>{formatTime(outfit.time)}</Text>}
         </View>
 
@@ -91,6 +103,7 @@ export default function OutfitCard({ outfit, pieces, onChange }: Props) {
             <Pressable
               onPress={edit}
               style={({ pressed }) => [styles.pieceMenuItem, pressed && styles.pressed]}
+              accessibilityRole="button"
             >
               <Ionicons name="create-outline" size={18} />
               <Text style={{ fontSize: 15 }}>edit outfit</Text>
@@ -99,6 +112,7 @@ export default function OutfitCard({ outfit, pieces, onChange }: Props) {
               <Pressable
                 onPress={markUnworn}
                 style={({ pressed }) => [styles.pieceMenuItem, pressed && styles.pressed]}
+                accessibilityRole="button"
               >
                 <Ionicons name="arrow-undo-outline" size={18} />
                 <Text style={{ fontSize: 15 }}>mark unworn</Text>
@@ -107,6 +121,7 @@ export default function OutfitCard({ outfit, pieces, onChange }: Props) {
             <Pressable
               onPress={confirmDelete}
               style={({ pressed }) => [styles.pieceMenuItem, pressed && styles.pressed]}
+              accessibilityRole="button"
             >
               <Ionicons name="trash-outline" size={18} color="#C0392B" />
               <Text style={styles.pieceMenuDelete}>delete outfit</Text>
@@ -117,7 +132,14 @@ export default function OutfitCard({ outfit, pieces, onChange }: Props) {
 
       <ScrollView horizontal contentContainerStyle={{ gap: 6 }}>
         {items.map((p) => (
-          <Image key={p.id} source={{ uri: p.photoUri }} style={styles.outfitTile} />
+          <Image
+            key={p.id}
+            source={{ uri: p.photoUri }}
+            style={styles.outfitTile}
+            accessible
+            accessibilityRole="image"
+            accessibilityLabel={p.name}
+          />
         ))}
       </ScrollView>
 
@@ -125,6 +147,7 @@ export default function OutfitCard({ outfit, pieces, onChange }: Props) {
         <Pressable
           onPress={markWorn}
           style={({ pressed }) => [styles.wornButton, pressed && styles.pressed]}
+          accessibilityRole="button"
           accessibilityLabel={`Mark ${outfit.name} as worn`}
         >
           <Ionicons name="checkmark" size={16} />

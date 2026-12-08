@@ -22,7 +22,7 @@ export default function Closet() {
   return (
     <ScrollView style={styles.body}>
       <Text style={styles.smallText}>YOUR CLOSET</Text>
-      <Text style={styles.brandText}>{pieces.length} pieces</Text>
+      <Text style={styles.brandText} accessibilityRole="header">{pieces.length} pieces</Text>
       <View style={styles.divider} />
 
       <ScrollView horizontal contentContainerStyle={{ gap: 8 }}>
@@ -31,6 +31,9 @@ export default function Closet() {
             key={f}
             onPress={() => setFilter(f)}
             style={[styles.chip, filter === f && styles.chipActive]}
+            accessibilityRole="button"
+            accessibilityLabel={`filter: ${f}`}
+            accessibilityState={{ selected: filter === f }}
           >
             <Text style={[styles.chipText, filter === f && styles.chipTextActive]}>{f}</Text>
           </Pressable>
@@ -39,7 +42,13 @@ export default function Closet() {
 
       <View style={styles.grid}>
         {shown.map((item) => (
-          <Pressable key={item.id} onPress={() => router.push(`/piece/${item.id}` as any)}>
+          <Pressable
+            key={item.id}
+            onPress={() => router.push(`/piece/${item.id}` as any)}
+            accessibilityRole="button"
+            accessibilityLabel={`${item.name}, ${item.category}`}
+            accessibilityHint="opens details for this piece"
+          >
             <Image source={{ uri: item.photoUri }} style={styles.tile} />
           </Pressable>
         ))}

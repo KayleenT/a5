@@ -14,6 +14,8 @@ export default function Button ({ label, onPress, showArrow = true}: Props){
         <Pressable
         onPress={onPress}
         style={({ pressed }) => [styles.actionButton, pressed && styles.pressed]}
+        accessibilityRole="button"
+        accessibilityLabel={label}
         >
 
             <Text style={styles.buttonText}>{label}</Text>

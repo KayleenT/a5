@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from "react";
-import { View, Text, TextInput, Pressable, Image, ScrollView, Modal } from "react-native";
+import { View, Text, TextInput, Pressable, Image, ScrollView, Modal, AccessibilityInfo } from "react-native";
 import { useFocusEffect, useLocalSearchParams, useNavigation, useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import DateTimePicker from "@react-native-community/datetimepicker";
@@ -100,6 +100,7 @@ export default function Plan() {
   async function save() {
     if (!name.trim() || selectedIds.length === 0) {
       setError("add an event name and at least one piece");
+      AccessibilityInfo.announceForAccessibility("add an event name and at least one piece");
       return;
     }
     const outfits = await loadOutfits();
@@ -118,11 +119,18 @@ export default function Plan() {
     <ScrollView style={styles.body} contentContainerStyle={{ paddingBottom: 40 }}>
       {/* top bar */}
       <View style={styles.planTopBar}>
-        <Pressable onPress={() => router.back()} accessibilityLabel="Go back">
+        <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Go back">
           <Ionicons name="arrow-back" size={28} color={colors.accent} />
         </Pressable>
-        <Text style={styles.smallText}>{editId ? "EDIT LOOK" : "PLAN LOOK"}</Text>
-        <Ionicons name="ellipsis-horizontal" size={24} color={colors.accent} />
+        <Text style={styles.smallText} accessibilityRole="header">{editId ? "EDIT LOOK" : "PLAN LOOK"}</Text>
+        {/* decorative only, so screen readers skip it */}
+        <Ionicons
+          name="ellipsis-horizontal"
+          size={24}
+          color={colors.accent}
+          accessibilityElementsHidden
+          importantForAccessibility="no"
+        />
       </View>
       <View style={styles.divider} />
 
@@ -134,6 +142,7 @@ export default function Plan() {
             style={[styles.fieldInput, { width: "100%" }]}
             value={name}
             onChangeText={setName}
+            accessibilityLabel="event name, required"
             placeholder="enter a name"
             placeholderTextColor="#555"
           />
@@ -141,11 +150,11 @@ export default function Plan() {
         <View style={{ flex: 1 }}>
           <Text style={styles.fieldLabel}>DATE</Text>
           <View style={styles.dateRow}>
-            <Pressable onPress={() => setDate(shiftDate(date, -1))} accessibilityLabel="Previous day">
+            <Pressable onPress={() => setDate(shiftDate(date, -1))} accessibilityRole="button" accessibilityLabel="Previous day">
               <Ionicons name="chevron-back" size={18} />
             </Pressable>
             <Text style={styles.fieldValue}>{prettyDate(date)}</Text>
-            <Pressable onPress={() => setDate(shiftDate(date, 1))} accessibilityLabel="Next day">
+            <Pressable onPress={() => setDate(shiftDate(date, 1))} accessibilityRole="button" accessibilityLabel="Next day">
               <Ionicons name="chevron-forward" size={18} />
             </Pressable>
           </View>
@@ -158,13 +167,14 @@ export default function Plan() {
         <Pressable
           style={[styles.dropdown, { gap: 6 }]}
           onPress={openTimePicker}
+          accessibilityRole="button"
           accessibilityLabel={time ? `Change time, ${formatTime(time)}` : "Add a time"}
         >
           <Ionicons name="time-outline" size={18} />
           <Text style={styles.fieldValue}>{time ? formatTime(time) : "add a time"}</Text>
         </Pressable>
         {time && (
-          <Pressable onPress={() => setTime(null)} hitSlop={8} accessibilityLabel="Remove time">
+          <Pressable onPress={() => setTime(null)} hitSlop={8} accessibilityRole="button" accessibilityLabel="Remove time">
             <Ionicons name="close-circle-outline" size={22} />
           </Pressable>
         )}
@@ -177,10 +187,19 @@ export default function Plan() {
         animationType="slide"
         onRequestClose={() => setTimePickerOpen(false)}
       >
-        <Pressable style={styles.sheetOverlay} onPress={() => setTimePickerOpen(false)}>
-          <Pressable style={styles.sheet}>
+        {/* accessible={false} so VoiceOver can reach the wheel and buttons inside */}
+        <Pressable
+          style={styles.sheetOverlay}
+          onPress={() => setTimePickerOpen(false)}
+          accessible={false}
+        >
+          <Pressable
+            style={styles.sheet}
+            accessible={false}
+            onAccessibilityEscape={() => setTimePickerOpen(false)}
+          >
             <View style={styles.sheetGrabber} />
-            <Text style={styles.headerText}>pick a time</Text>
+            <Text style={styles.headerText} accessibilityRole="header">pick a time</Text>
             <DateTimePicker
               mode="time"
               display="spinner"
@@ -195,6 +214,7 @@ export default function Plan() {
               <Pressable
                 onPress={() => setTimePickerOpen(false)}
                 style={({ pressed }) => [styles.wornButton, styles.timeSheetCancel, pressed && styles.pressed]}
+                accessibilityRole="button"
               >
                 <Text style={styles.wornButtonText}>cancel</Text>
               </Pressable>
@@ -204,6 +224,7 @@ export default function Plan() {
                   setTimePickerOpen(false);
                 }}
                 style={({ pressed }) => [styles.actionButton, pressed && styles.pressed]}
+                accessibilityRole="button"
               >
                 <Text style={styles.buttonText}>select</Text>
               </Pressable>
@@ -218,7 +239,7 @@ export default function Plan() {
           <Text style={styles.smallText}>no pieces yet</Text>
         ) : (
           selected.map((p) => (
-            <Pressable key={p.id} onPress={() => toggle(p.id)} accessibilityLabel={`Remove ${p.name}`}>
+            <Pressable key={p.id} onPress={() => toggle(p.id)} accessibilityRole="button" accessibilityLabel={`Remove ${p.name}`}>
               <Image source={{ uri: p.photoUri }} style={styles.planTile} />
             </Pressable>
           ))
@@ -226,7 +247,12 @@ export default function Plan() {
       </View>
 
       {/* add a piece */}
-      <Pressable style={styles.addPieceBox} onPress={() => setPickerOpen(true)}>
+      <Pressable
+        style={styles.addPieceBox}
+        onPress={() => setPickerOpen(true)}
+        accessibilityRole="button"
+        accessibilityLabel="add a piece"
+      >
         <Text>+ add a piece</Text>
       </Pressable>
 
@@ -239,6 +265,7 @@ export default function Plan() {
           { alignSelf: "center", marginTop: 20 },
           pressed && styles.pressed,
         ]}
+        accessibilityRole="button"
       >
         <Text style={styles.buttonText}>{editId ? "save changes" : "save outfit"}</Text>
       </Pressable>
@@ -252,8 +279,8 @@ export default function Plan() {
       >
         <ScrollView style={{ flex: 1, backgroundColor: colors.mainYellow, padding: 20 }}>
           <View style={styles.planTopBar}>
-            <Text style={styles.headerText}>pick pieces</Text>
-            <Pressable onPress={() => setPickerOpen(false)}>
+            <Text style={styles.headerText} accessibilityRole="header">pick pieces</Text>
+            <Pressable onPress={() => setPickerOpen(false)} accessibilityRole="button">
               <Text style={styles.fieldValue}>done</Text>
             </Pressable>
           </View>
@@ -262,7 +289,13 @@ export default function Plan() {
             {pieces.map((p) => {
               const on = selectedIds.includes(p.id);
               return (
-                <Pressable key={p.id} onPress={() => toggle(p.id)} accessibilityLabel={p.name}>
+                <Pressable
+                  key={p.id}
+                  onPress={() => toggle(p.id)}
+                  accessibilityRole="button"
+                  accessibilityLabel={p.name}
+                  accessibilityState={{ selected: on }}
+                >
                   <Image source={{ uri: p.photoUri }} style={[styles.tile, on && styles.tileSelected]} />
                   {on && (
                     <Ionicons

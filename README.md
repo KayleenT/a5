@@ -56,7 +56,7 @@ Note: the README template uses the word "app" to mean the "website" OR "mobile a
 ### Overall
 6. How many assignment points do you believe you completed (replace the *'s with your numbers)?
 
-10/10
+13/10
 - 1/1 Styling
 - 1/1 Re-used Component
 - 1/1 Multiple pages
@@ -76,9 +76,8 @@ Note: the README template uses the word "app" to mean the "website" OR "mobile a
 In a couple of sentences each, describe your app's ...
 
 8. re-usable components.
-    - Button component (used for main actions like "plan an outfit", "save outfit", "add clothing item")
-
-Clothing item cards (used in both the closet view of all saved clothes as well as to be visually put together for planned outfits)
+    - OutfitCard: shows an outfit's name, date, time, and a row of its clothing photos. It's re-used on the Home page (the "next up" outfit) and on the Looks page (once for every saved outfit), and also includes the "mark worn" button and the edit/delete menu.
+    - Button: our styled pill button with an arrow, used for the "plan an outfit" action on the Home page.
 
 9. pages.
     - Main home page, closet page, add item page, clothing item focus page, outft planning page, saved looks page, 
@@ -104,7 +103,29 @@ Principle 1: User experience (UX) design
       - Clear feedback: Buttons fade when pressed, selected filters turn black, selected pieces get a check mark, and an error message appears if a required field is missing.
       - Helpful home page: The home page shows your next outfit and a piece you haven't worn in a while, so the important information is right there.
 
-Principle 2: Accessibility
-      - High color contrast: Our black and pale yellow color scheme has a contrast ratio of about 20:1, well above WCAG's AAA standard of 7:1. Error messages and placeholder
-      text also meet AAA, and delete buttons meet AA. This makes the app easier to read for users with low vision or in bright sunlight.
+Principle 2: Accessibility (screen reader support + high contrast)
+    - Why: Our app is almost entirely photos: the closet is a grid of pictures, and outfits are rows of pictures. Without extra work, a screen reader has nothing to read on those screens, so a blind or low-vision user would hear silence or just "image" and couldn't use the app at all. Planning what to wear is something everyone does, so we wanted the app to work with VoiceOver (iOS) and TalkBack (Android), not just look good.
+
+    - How:
+      - Labeled photos: Every closet tile reads the piece's name and category (e.g. "black jeans, bottom, button, opens details for this piece"), and outfit photos read each piece's name.
+      - Selected states: Filter chips, the upcoming/worn toggle, category choices, and picked pieces announce "selected", since that's otherwise shown only by color.
+      - Labeled form fields: Inputs say what they're for and whether they're required ("name, required, text field") instead of only reading placeholder text.
+      - Spoken errors: If you try to save with missing fields, the error is announced out loud, since a screen reader user wouldn't otherwise notice new text appearing.
+      - Natural phrasing: Stats read as one phrase ("3 days since last wear") instead of a number and a split-up label, and outfit dates read in full ("Tuesday, December 8") instead of "TUE 12.08".
+      - Headings: Page and section titles are marked as headings, so users can jump between them with the VoiceOver rotor.
+      - Reachable bottom sheets: The "+" sheet and time picker can be fully navigated with VoiceOver and closed with its two-finger "escape" gesture.
+      - High color contrast: Our black and pale yellow color scheme has a contrast ratio of about 20:1, well above WCAG's AAA standard of 7:1. Error messages and placeholder text also meet AAA, and delete buttons meet AA. This makes the app easier to read for users with low vision or in bright sunlight.
+      - See the demo video at [timestamp] for VoiceOver in use.
+
+    - How to test the screen reader (iPhone):
+      1. Go to Settings → Accessibility → Accessibility Shortcut and choose VoiceOver, so triple-clicking the side button turns it on/off. (Optional: turn on Settings → Accessibility → VoiceOver → Caption Panel to see what's being read.)
+      2. Open the app in Expo Go, then triple-click the side button to turn VoiceOver on.
+      3. Tap once on an item to hear it read aloud, swipe left/right to move between items, and double-tap to activate.
+      4. Things to try:
+         - Closet: tap a photo to hear its name and category; tap a filter chip to hear "selected".
+         - Add page: double-tap "save piece" with the form empty to hear the error read aloud.
+         - Piece page: swipe through the stats to hear them as full phrases.
+         - "+" tab: open the sheet, swipe to "a piece" and "a look", then draw a "Z" with two fingers to close it.
+      5. Triple-click the side button again to turn VoiceOver off.
+      - Android: the same labels work with TalkBack (Settings → Accessibility → TalkBack).
 

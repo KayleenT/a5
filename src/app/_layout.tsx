@@ -59,6 +59,7 @@ export default function RootLayout() {
           name="add"
           options={{
             title: "add",
+            tabBarAccessibilityLabel: "add a piece or a look",
             tabBarIconStyle: { width: 64, height: 39 },
             tabBarIcon: () => (
               <View

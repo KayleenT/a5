@@ -27,12 +27,18 @@ export default function Looks() {
   return (
     <ScrollView style={styles.body}>
       <Text style={styles.smallText}>YOUR LOOKBOOK</Text>
-      <Text style={styles.brandText}>{outfits.length} looks</Text>
+      <Text style={styles.brandText} accessibilityRole="header">{outfits.length} looks</Text>
       <View style={styles.divider} />
 
       <View style={styles.toggleRow}>
         {(["upcoming", "worn"] as const).map((t) => (
-          <Pressable key={t} onPress={() => setTab(t)}>
+          <Pressable
+            key={t}
+            onPress={() => setTab(t)}
+            accessibilityRole="button"
+            accessibilityLabel={`${t} looks`}
+            accessibilityState={{ selected: tab === t }}
+          >
             <Text style={[styles.toggleText, tab === t && styles.toggleActive]}>{t}</Text>
           </Pressable>
         ))}

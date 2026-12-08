@@ -33,7 +33,7 @@ export default function PieceDetail() {
   if (!piece) {
     return (
       <View style={styles.body}>
-        <Pressable onPress={() => router.back()}>
+        <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Go back">
           <Ionicons name="arrow-back" size={28} />
         </Pressable>
         <Text style={styles.smallText}>this piece doesn't exist anymore</Text>
@@ -80,14 +80,16 @@ export default function PieceDetail() {
   return (
     <ScrollView style={styles.body} contentContainerStyle={{ paddingBottom: 40 }}>
       <View style={styles.pieceTopBar}>
-        <Pressable onPress={() => router.back()} hitSlop={10} accessibilityLabel="Go back">
+        <Pressable onPress={() => router.back()} hitSlop={10} accessibilityRole="button" accessibilityLabel="Go back">
           <Ionicons name="arrow-back" size={28} />
         </Pressable>
         <Text style={styles.pieceNumber}>PIECE NO. {index + 1}</Text>
         <Pressable
           onPress={() => setMenuOpen((o) => !o)}
           hitSlop={10}
+          accessibilityRole="button"
           accessibilityLabel="More options"
+          accessibilityState={{ expanded: menuOpen }}
         >
           <Ionicons name="ellipsis-horizontal" size={26} />
         </Pressable>
@@ -97,6 +99,7 @@ export default function PieceDetail() {
             <Pressable
               onPress={confirmDelete}
               style={({ pressed }) => [styles.pieceMenuItem, pressed && styles.pressed]}
+              accessibilityRole="button"
             >
               <Ionicons name="trash-outline" size={18} color="#C0392B" />
               <Text style={styles.pieceMenuDelete}>delete this item</Text>
@@ -108,24 +111,43 @@ export default function PieceDetail() {
       <View style={styles.divider} />
 
       <View style={styles.piecePhotoBox}>
-        <Image source={{ uri: piece.photoUri }} style={styles.piecePhoto} />
+        <Image
+          source={{ uri: piece.photoUri }}
+          style={styles.piecePhoto}
+          accessible
+          accessibilityRole="image"
+          accessibilityLabel={`photo of ${piece.name}`}
+        />
       </View>
 
-      <Text style={styles.pieceName}>{piece.name}</Text>
+      <Text style={styles.pieceName} accessibilityRole="header">{piece.name}</Text>
       <Text style={styles.pieceTags}>{tagLine}</Text>
 
       <View style={styles.divider} />
 
       <View style={styles.pieceStatsRow}>
-        <View style={styles.pieceStat}>
+        {/* each stat reads as one phrase instead of "dash" + a split-up label */}
+        <View
+          style={styles.pieceStat}
+          accessible
+          accessibilityLabel={
+            daysSinceWear != null ? `${daysSinceWear} days since last wear` : "not worn yet"
+          }
+        >
           <Text style={styles.pieceStatNumber}>{daysSinceWear ?? "—"}</Text>
           <Text style={styles.pieceStatLabel}>DAYS SINCE{"\n"}LAST WEAR</Text>
         </View>
-        <View style={styles.pieceStat}>
+        <View style={styles.pieceStat} accessible accessibilityLabel={`worn ${timesWorn} times`}>
           <Text style={styles.pieceStatNumber}>{timesWorn}</Text>
           <Text style={styles.pieceStatLabel}>TIMES{"\n"}WORN</Text>
         </View>
-        <View style={styles.pieceStat}>
+        <View
+          style={styles.pieceStat}
+          accessible
+          accessibilityLabel={
+            costPerWear != null ? `${costPerWear} dollars cost per wear` : "no cost entered"
+          }
+        >
           <Text style={styles.pieceStatNumber}>
             {costPerWear != null ? `$${costPerWear}` : "—"}
           </Text>
