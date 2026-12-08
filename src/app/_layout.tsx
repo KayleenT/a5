@@ -32,6 +32,8 @@ export default function RootLayout() {
   return (
     <>
       <Tabs
+        // back arrows return to the page you came from, not always home
+        backBehavior="history"
         screenOptions={{
           headerShown: false,
           tabBarStyle: {

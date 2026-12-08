@@ -83,12 +83,14 @@ export const styles = StyleSheet.create(
 
         statsRowFrame: {
             flexDirection: "row",
-            padding: 20,
+            paddingHorizontal: 20,
+            paddingTop: 0, // the divider above already adds space
+            paddingBottom: 8,
             gap: 32,
         },
 
         singleStatFrame: {
-            gap: 8,
+            gap: 4,
             maxWidth: 100
         },
 
@@ -305,6 +307,22 @@ export const styles = StyleSheet.create(
         justifyContent: "space-between",
         alignItems: "center",
         },
+        timeWheel: {
+        height: 180,
+        alignSelf: "stretch",
+        },
+        timeSheetButtons: {
+        flexDirection: "row",
+        justifyContent: "flex-end",
+        alignItems: "center",
+        gap: 12,
+        marginTop: 12,
+        },
+        timeSheetCancel: {
+        paddingVertical: 10,
+        paddingHorizontal: 22,
+        alignSelf: "auto",
+        },
         dateRow: {
         flexDirection: "row",
         alignItems: "center",
@@ -370,6 +388,33 @@ export const styles = StyleSheet.create(
         rediscoverSub: {
         fontSize: 13,
         marginTop: 6,
+        },
+
+        // outfit card actions
+        outfitNameRow: {
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 10,
+        flexShrink: 1,
+        },
+        wornButton: {
+        flexDirection: "row",
+        alignItems: "center",
+        alignSelf: "flex-start",
+        gap: 6,
+        borderWidth: 1,
+        borderColor: colors.accent,
+        borderRadius: 100,
+        paddingVertical: 6,
+        paddingHorizontal: 14,
+        backgroundColor: "#FDFFEC",
+        },
+        wornButtonText: {
+        fontSize: 14,
+        },
+        outfitTime: {
+        fontSize: 13,
+        marginTop: 2,
         },
 
         // piece close-up page

@@ -2,7 +2,7 @@ import { useCallback, useState } from "react";
 import { View, Text, Pressable, ScrollView } from "react-native";
 import { useFocusEffect } from "expo-router";
 import { styles } from "../styles/styles";
-import { loadOutfits, Outfit } from "../storage/outfitStorage";
+import { loadOutfits, Outfit, isWorn, compareOutfits } from "../storage/outfitStorage";
 import { loadPieces, ClothingItem } from "../storage/pieceStorage";
 import OutfitCard from "../components/OutfitCard";
 
@@ -11,17 +11,18 @@ export default function Looks() {
   const [pieces, setPieces] = useState<ClothingItem[]>([]);
   const [tab, setTab] = useState<"upcoming" | "worn">("upcoming");
 
-  useFocusEffect(
-    useCallback(() => {
-      loadOutfits().then(setOutfits);
-      loadPieces().then(setPieces);
-    }, [])
-  );
+  const reload = useCallback(() => {
+    loadOutfits().then(setOutfits);
+    loadPieces().then(setPieces);
+  }, []);
 
-    const today = new Date().toLocaleDateString("en-CA");
-    const shown = outfits
-    .filter((o) => (tab === "upcoming" ? o.date >= today : o.date < today))
-    .sort((a, b) => (tab === "upcoming" ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date)));
+  useFocusEffect(reload);
+
+  const today = new Date().toLocaleDateString("en-CA");
+  const shown = outfits
+    .filter((o) => (tab === "upcoming" ? !isWorn(o, today) : isWorn(o, today)))
+    // upcoming: soonest first; worn: most recent first
+    .sort((a, b) => (tab === "upcoming" ? compareOutfits(a, b) : compareOutfits(b, a)));
 
   return (
     <ScrollView style={styles.body}>
@@ -40,7 +41,7 @@ export default function Looks() {
       {shown.length === 0 ? (
         <Text style={styles.smallText}>no {tab} looks yet</Text>
       ) : (
-        shown.map((o) => <OutfitCard key={o.id} outfit={o} pieces={pieces} />)
+        shown.map((o) => <OutfitCard key={o.id} outfit={o} pieces={pieces} onChange={reload} />)
       )}
     </ScrollView>
   );

@@ -4,7 +4,7 @@ import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { styles } from "../../styles/styles";
 import { loadPieces, savePieces, ClothingItem } from "../../storage/pieceStorage";
-import { loadOutfits, saveOutfits, Outfit } from "../../storage/outfitStorage";
+import { loadOutfits, saveOutfits, Outfit, isWorn } from "../../storage/outfitStorage";
 
 export default function PieceDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -41,10 +41,10 @@ export default function PieceDetail() {
     );
   }
 
-  // stats come from outfits dated before today (those count as worn)
+  // stats come from worn outfits (marked worn, or dated before today)
   const today = new Date().toLocaleDateString("en-CA");
   const wornDates = outfits
-    .filter((o) => o.date < today && o.itemIds.includes(piece.id))
+    .filter((o) => isWorn(o, today) && o.itemIds.includes(piece.id))
     .map((o) => o.date)
     .sort();
   const timesWorn = wornDates.length;

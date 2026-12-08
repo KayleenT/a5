@@ -2,7 +2,7 @@ import { useCallback, useState } from "react";
 import { Image, Text, View } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
 import { styles } from "../styles/styles";
-import { loadOutfits, Outfit } from "../storage/outfitStorage";
+import { loadOutfits, Outfit, isWorn, compareOutfits } from "../storage/outfitStorage";
 import { loadPieces, ClothingItem } from "../storage/pieceStorage";
 import Button from "../components/Button";
 import OutfitCard from "../components/OutfitCard";
@@ -12,17 +12,16 @@ export default function Index() {
   const [outfits, setOutfits] = useState<Outfit[]>([]);
   const [pieces, setPieces] = useState<ClothingItem[]>([]);
 
-  useFocusEffect(
-    useCallback(() => {
-      loadOutfits().then(setOutfits);
-      loadPieces().then(setPieces);
-    }, [])
-  );
+  const reload = useCallback(() => {
+    loadOutfits().then(setOutfits);
+    loadPieces().then(setPieces);
+  }, []);
+
+  useFocusEffect(reload);
 
   const today = new Date().toLocaleDateString("en-CA");
-  const nextOutfit = outfits
-    .filter((o) => o.date >= today)
-    .sort((a, b) => a.date.localeCompare(b.date))[0];
+  // soonest outfit not yet worn (by date, then time)
+  const nextOutfit = outfits.filter((o) => !isWorn(o, today)).sort(compareOutfits)[0];
 
   const thisMonth = today.slice(0, 7); // e.g. "2026-12"
 
@@ -31,7 +30,7 @@ export default function Index() {
   // each piece counts once, even if it was in several past outfits this month
   const wornThisMonth = new Set(
     outfits
-      .filter((o) => o.date.startsWith(thisMonth) && o.date < today)
+      .filter((o) => o.date.startsWith(thisMonth) && isWorn(o, today))
       .flatMap((o) => o.itemIds)
   ).size;
 
@@ -42,10 +41,10 @@ export default function Index() {
     return Math.floor(ms / 86400000);
   }
 
-  // last time each piece was in an outfit dated before today
+  // last time each piece was in a worn outfit
   const lastWornById: Record<string, string> = {};
   outfits
-    .filter((o) => o.date < today)
+    .filter((o) => isWorn(o, today))
     .forEach((o) =>
       o.itemIds.forEach((id) => {
         if (!lastWornById[id] || o.date > lastWornById[id]) lastWornById[id] = o.date;
@@ -73,7 +72,7 @@ export default function Index() {
       {nextOutfit ? (
         <View style={{ marginBottom: 20 }}>
           <Text style={styles.smallText}>NEXT UP</Text>
-          <OutfitCard outfit={nextOutfit} pieces={pieces} />
+          <OutfitCard outfit={nextOutfit} pieces={pieces} onChange={reload} />
         </View>
       ) : (
         <View style={styles.outfitFrame}>
